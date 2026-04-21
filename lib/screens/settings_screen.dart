@@ -59,7 +59,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _sleepChime = false;
   double _sleepChimeVolume = 0.7;
   int _shakeAddMinutes = 5;
-  String _shakeSensitivity = 'hyper';
+  String _shakeSensitivity = 'normal';
   double _shakeCustomThreshold = 15.0;
   bool _sleepShakeVibration = false;
   String _bookQueueMode = 'off';

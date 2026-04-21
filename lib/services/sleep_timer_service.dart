@@ -445,7 +445,7 @@ class SleepTimerService extends ChangeNotifier {
       case 'custom':
         return customThreshold.clamp(1.0, 30.0);
       default:
-        return 1.0;
+        return 20.0;
     }
   }
 

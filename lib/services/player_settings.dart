@@ -201,16 +201,16 @@ class PlayerSettings {
 
   // 'hyper', 'high', 'normal', 'custom'
   static Future<String> getShakeSensitivity() async {
-    final value = await _get('shakeSensitivity', 'hyper');
+    final value = await _get('shakeSensitivity', 'normal');
     if (value == 'hyper' || value == 'high' || value == 'normal' || value == 'custom') {
       return value;
     }
-    return 'hyper';
+    return 'normal';
   }
   static Future<void> setShakeSensitivity(String value) async {
     final safe = (value == 'hyper' || value == 'high' || value == 'normal' || value == 'custom')
         ? value
-        : 'hyper';
+        : 'normal';
     await _set('shakeSensitivity', safe);
   }
 
