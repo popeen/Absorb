@@ -61,7 +61,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   int _shakeAddMinutes = 5;
   String _shakeSensitivity = 'normal';
   double _shakeCustomThreshold = 15.0;
-  bool _sleepShakeVibration = false;
+  bool _sleepShakeVibration = true;
   String _bookQueueMode = 'off';
   String _podcastQueueMode = 'off';
   // Returns the more restrictive of the two modes so the merged control

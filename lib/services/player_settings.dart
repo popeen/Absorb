@@ -222,7 +222,7 @@ class PlayerSettings {
     await _set('shakeCustomThreshold', value.clamp(1.0, 30.0));
   }
 
-  static Future<bool> getSleepShakeVibration() => _get('sleepShakeVibration', false);
+  static Future<bool> getSleepShakeVibration() => _get('sleepShakeVibration', true);
   static Future<void> setSleepShakeVibration(bool value) => _set('sleepShakeVibration', value);
 
   static Future<int> getSleepTimerMinutes() => _get('sleepTimerMinutes', 30);
