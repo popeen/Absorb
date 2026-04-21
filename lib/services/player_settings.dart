@@ -199,6 +199,9 @@ class PlayerSettings {
   static Future<int> getShakeAddMinutes() => _get('shakeAddMinutes', 5);
   static Future<void> setShakeAddMinutes(int minutes) => _set('shakeAddMinutes', minutes);
 
+  static Future<bool> getSleepShakeVibration() => _get('sleepShakeVibration', false);
+  static Future<void> setSleepShakeVibration(bool value) => _set('sleepShakeVibration', value);
+
   static Future<int> getSleepTimerMinutes() => _get('sleepTimerMinutes', 30);
   static Future<void> setSleepTimerMinutes(int minutes) => _set('sleepTimerMinutes', minutes);
 

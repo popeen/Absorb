@@ -119,7 +119,7 @@ class SleepTimerService extends ChangeNotifier {
   String _shakeMode = 'addTime'; // 'off', 'addTime', 'resetTimer'
   StreamSubscription? _accelSub;
   DateTime _lastShake = DateTime(2000);
-  static const _shakeThreshold = 20.0; // m/s² of linear acceleration (gravity excluded)
+  static const _shakeThreshold = 1.0; // m/s² of linear acceleration (gravity excluded)
   static const _shakeCooldown = Duration(seconds: 3);
 
   // Wind-down warning & fade
@@ -592,7 +592,8 @@ class SleepTimerService extends ChangeNotifier {
     if (_shakeMode == 'off') return;
     debugPrint('[SleepTimer] Shake detected! mode=$_shakeMode');
 
-    _vibrateSnooze();
+    final vibrateOnShake = await PlayerSettings.getSleepShakeVibration();
+    if (vibrateOnShake) _vibrateSnooze();
 
     if (_shakeMode == 'resetTimer') {
       if (_mode == SleepTimerMode.time) {
