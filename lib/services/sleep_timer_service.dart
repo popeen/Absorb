@@ -119,7 +119,7 @@ class SleepTimerService extends ChangeNotifier {
   String _shakeMode = 'addTime'; // 'off', 'addTime', 'resetTimer'
   StreamSubscription? _accelSub;
   DateTime _lastShake = DateTime(2000);
-  static const _shakeThreshold = 1.0; // m/s² of linear acceleration (gravity excluded)
+  double _shakeThreshold = 1.0; // m/s² of linear acceleration (gravity excluded)
   static const _shakeCooldown = Duration(seconds: 3);
 
   // Wind-down warning & fade
@@ -434,12 +434,40 @@ class SleepTimerService extends ChangeNotifier {
 
   // ── Shake detection ──
 
+  double _resolveShakeThreshold(String sensitivity, double customThreshold) {
+    switch (sensitivity) {
+      case 'hyper':
+        return 1.0;
+      case 'high':
+        return 10.0;
+      case 'normal':
+        return 20.0;
+      case 'custom':
+        return customThreshold.clamp(1.0, 30.0);
+      default:
+        return 1.0;
+    }
+  }
+
+  Future<void> refreshShakeDetection() async {
+    if (!isActive) return;
+    _accelSub?.cancel();
+    _accelSub = null;
+    await _startShakeDetection();
+  }
+
   Future<void> _startShakeDetection() async {
     _shakeMode = await PlayerSettings.getShakeMode();
     if (_shakeMode == 'off') return;
+    final sensitivity = await PlayerSettings.getShakeSensitivity();
+    final customThreshold = await PlayerSettings.getShakeCustomThreshold();
+    _shakeThreshold = _resolveShakeThreshold(sensitivity, customThreshold);
     
     _accelSub?.cancel();
-    debugPrint('[Battery] Accelerometer stream STARTED (shakeMode=$_shakeMode)');
+    debugPrint(
+      '[SleepTimer] Accelerometer stream STARTED '
+      '(shakeMode=$_shakeMode sensitivity=$sensitivity threshold=${_shakeThreshold.toStringAsFixed(1)})',
+    );
     _accelSub = userAccelerometerEventStream(
       samplingPeriod: const Duration(milliseconds: 100),
     ).listen((event) {

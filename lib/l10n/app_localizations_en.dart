@@ -962,6 +962,38 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shakeSensitivity => 'Shake sensitivity';
+
+  @override
+  String get shakeSensitivityHyper => 'Hyper';
+
+  @override
+  String get shakeSensitivityHigh => 'High';
+
+  @override
+  String get shakeSensitivityNormal => 'Normal';
+
+  @override
+  String get shakeSensitivityCustom => 'Custom';
+
+  @override
+  String get shakeSensitivityThreshold => 'Shake strength required';
+
+  @override
+  String shakeSensitivityThresholdValue(int value) {
+    return '$value';
+  }
+
+  @override
+  String get vibrateOnShake => 'Vibrate on shake';
+
+  @override
+  String get vibrateOnShakeOnSubtitle => 'Double buzz when shaking';
+
+  @override
+  String get vibrateOnShakeOffSubtitle => 'No buzz when shaking';
+
+  @override
   String get resetTimerOnPause => 'Reset timer on pause';
 
   @override

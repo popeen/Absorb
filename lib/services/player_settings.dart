@@ -199,6 +199,29 @@ class PlayerSettings {
   static Future<int> getShakeAddMinutes() => _get('shakeAddMinutes', 5);
   static Future<void> setShakeAddMinutes(int minutes) => _set('shakeAddMinutes', minutes);
 
+  // 'hyper', 'high', 'normal', 'custom'
+  static Future<String> getShakeSensitivity() async {
+    final value = await _get('shakeSensitivity', 'hyper');
+    if (value == 'hyper' || value == 'high' || value == 'normal' || value == 'custom') {
+      return value;
+    }
+    return 'hyper';
+  }
+  static Future<void> setShakeSensitivity(String value) async {
+    final safe = (value == 'hyper' || value == 'high' || value == 'normal' || value == 'custom')
+        ? value
+        : 'hyper';
+    await _set('shakeSensitivity', safe);
+  }
+
+  static Future<double> getShakeCustomThreshold() async {
+    final value = await _get('shakeCustomThreshold', 15.0);
+    return value.clamp(1.0, 30.0);
+  }
+  static Future<void> setShakeCustomThreshold(double value) async {
+    await _set('shakeCustomThreshold', value.clamp(1.0, 30.0));
+  }
+
   static Future<bool> getSleepShakeVibration() => _get('sleepShakeVibration', false);
   static Future<void> setSleepShakeVibration(bool value) => _set('sleepShakeVibration', value);
 

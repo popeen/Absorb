@@ -59,6 +59,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _sleepChime = false;
   double _sleepChimeVolume = 0.7;
   int _shakeAddMinutes = 5;
+  String _shakeSensitivity = 'hyper';
+  double _shakeCustomThreshold = 15.0;
   bool _sleepShakeVibration = false;
   String _bookQueueMode = 'off';
   String _podcastQueueMode = 'off';
@@ -151,155 +153,171 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _loadSettings() async {
-    final results = await Future.wait([
-      AutoRewindSettings.load(),                              // 0
-      PlayerSettings.getDefaultSpeed(),                       // 1
-      PlayerSettings.getWifiOnlyDownloads(),                  // 2
-      PlayerSettings.getRollingDownloadCount(),                // 3
-      PlayerSettings.getRollingDownloadDeleteFinished(),       // 4
-      PlayerSettings.getShowBookSlider(),                     // 5
-      PlayerSettings.getNotificationChapterProgress(),        // 6
-      PlayerSettings.getSpeedAdjustedTime(),                  // 7
-      PlayerSettings.getForwardSkip(),                        // 8
-      PlayerSettings.getBackSkip(),                           // 9
-      PlayerSettings.getShakeMode(),                           // 10
-      PlayerSettings.getResetSleepOnPause(),                  // 11
-      PlayerSettings.getSleepFadeOut(),                       // 12
-      PlayerSettings.getShakeAddMinutes(),                    // 13
-      PlayerSettings.getBookQueueMode(),                      // 14
-      PlayerSettings.getQueueAutoDownload(),                  // 15
-      PlayerSettings.getMergeAbsorbingLibraries(),            // 16
-      PlayerSettings.getMaxConcurrentDownloads(),             // 17
-      PlayerSettings.getHideEbookOnly(),                      // 18
-      PlayerSettings.getShowGoodreadsButton(),                // 19
-      PlayerSettings.getLoggingEnabled(),                     // 20
-      PlayerSettings.getFullScreenPlayer(),                   // 21
-      PlayerSettings.getThemeMode(),                          // 22
-      PlayerSettings.getSnappyTransitions(),                  // 23
-      DownloadService().downloadLocationLabel,                // 24
-      DownloadService().totalDownloadSize,                    // 25
-      DownloadService.getDeviceStorage(),                     // 26
-      AutoSleepSettings.load(),                               // 27
-      PackageInfo.fromPlatform(),                             // 29
-      PlayerSettings.getStreamingCacheSizeMb(),               // 30
-      PlayerSettings.getLocalServerEnabled(),                  // 31
-      PlayerSettings.getLocalServerUrl(),                      // 32
-      PlayerSettings.getAutoDownloadOnStream(),                  // 33
-      PlayerSettings.getStartScreen(),                           // 36
-      PlayerSettings.getPodcastQueueMode(),                      // 37
-      Future.value(''),                                              // 38 (unused, kept for index stability)
-      PlayerSettings.getRectangleCovers(),                           // 39
-      PlayerSettings.getTrustAllCerts(),                               // 40
-      PlayerSettings.getCoverPlayButton(),                             // 41
-      PlayerSettings.getSkipChapterBarrier(),                            // 42
-      PlayerSettings.getShowExplicitBadge(),                               // 43
-      PlayerSettings.getIncludePreReleases(),                               // 44
-      PlayerSettings.getSleepFadeDuration(),                                  // 45
-      PlayerSettings.getSleepChime(),                                         // 46
-      PlayerSettings.getSleepChimeVolume(),                                   // 47
-      PlayerSettings.getSleepShakeVibration(),                                // 48
-    ]);
-    final s = results[0] as AutoRewindSettings;
-    final speed = results[1] as double;
-    final wifiOnly = results[2] as bool;
-    final rollingCount = results[3] as int;
-    final rollingDelete = results[4] as bool;
-    final bookSlider = results[5] as bool;
-    final notifChapter = results[6] as bool;
-    final speedAdj = results[7] as bool;
-    final fwd = results[8] as int;
-    final bk = results[9] as int;
-    final shake = results[10] as String;
-    final resetOnPause = results[11] as bool;
-    final sleepFade = results[12] as bool;
-    final shakeMins = results[13] as int;
-    final bookQueueMode = results[14] as String;
-    final queueAutoDl = results[15] as bool;
-    final mergeLibs = results[16] as bool;
-    final maxConc = results[17] as int;
-    final hideEbook = results[18] as bool;
-    final showGoodreads = results[19] as bool;
-    final logging = results[20] as bool;
-    final fullScreen = results[21] as bool;
-    final theme = results[22] as String;
-    final snappyTrans = results[23] as bool;
-    final dlLabel = results[24] as String;
-    final dlSize = results[25] as int;
-    final deviceStorage = results[26] as Map<String, int>?;
-    final autoSleep = results[27] as AutoSleepSettings;
-    final pkgInfo = results[28] as PackageInfo;
-    final cacheSizeMb = results[29] as int;
-    final localEnabled = results[30] as bool;
-    final localUrl = results[31] as String;
-    final autoDlStream = results[32] as bool;
-    final startScreen = results[33] as int;
-    final podcastQueueMode = results[34] as String;
-    // results[35] was cardButtonLayout, now unused
-    final rectCovers = results[36] as bool;
-    final trustCerts = results[37] as bool;
-    final coverPlay = results[38] as bool;
-    final skipBarrier = results[39] as bool;
-    final showExplicit = results[40] as bool;
-    final preReleases = results[41] as bool;
-    final fadeDur = results[42] as int;
-    final chime = results[43] as bool;
-    final chimeVol = results[44] as double;
-    final sleepShakeVibration = results[45] as bool;
-    if (mounted) setState(() {
-      _rewindSettings = s;
-      _defaultSpeed = speed;
-      _wifiOnlyDownloads = wifiOnly;
-      _autoDownloadOnStream = autoDlStream;
-      _rollingDownloadCount = rollingCount;
-      _rollingDownloadDeleteFinished = rollingDelete;
-      _showBookSlider = bookSlider;
-      _notifChapterProgress = notifChapter;
-      _speedAdjustedTime = speedAdj;
-      _forwardSkip = fwd;
-      _backSkip = bk;
-      _shakeMode = shake;
-      _resetSleepOnPause = resetOnPause;
-      _sleepFadeOut = sleepFade;
-      _shakeAddMinutes = shakeMins;
-      _bookQueueMode = bookQueueMode;
-      _podcastQueueMode = podcastQueueMode;
-      _queueAutoDownload = queueAutoDl;
-      _mergeAbsorbingLibraries = mergeLibs;
-      _maxConcurrentDownloads = maxConc;
-      _hideEbookOnly = hideEbook;
-      _showGoodreadsButton = showGoodreads;
-      _loggingEnabled = logging;
-      _fullScreenPlayer = fullScreen;
-      _snappyTransitions = snappyTrans;
-      _themeMode = theme;
-      _downloadLocationLabel = dlLabel;
-      _totalDownloadSizeBytes = dlSize;
-      if (deviceStorage != null) {
-        _deviceTotalBytes = deviceStorage['totalBytes']!;
-        _deviceAvailableBytes = deviceStorage['availableBytes']!;
+    try {
+      final results = await Future.wait([
+        AutoRewindSettings.load(),                              // 0
+        PlayerSettings.getDefaultSpeed(),                       // 1
+        PlayerSettings.getWifiOnlyDownloads(),                  // 2
+        PlayerSettings.getRollingDownloadCount(),                // 3
+        PlayerSettings.getRollingDownloadDeleteFinished(),       // 4
+        PlayerSettings.getShowBookSlider(),                     // 5
+        PlayerSettings.getNotificationChapterProgress(),        // 6
+        PlayerSettings.getSpeedAdjustedTime(),                  // 7
+        PlayerSettings.getForwardSkip(),                        // 8
+        PlayerSettings.getBackSkip(),                           // 9
+        PlayerSettings.getShakeMode(),                           // 10
+        PlayerSettings.getResetSleepOnPause(),                  // 11
+        PlayerSettings.getSleepFadeOut(),                       // 12
+        PlayerSettings.getShakeAddMinutes(),                    // 13
+        PlayerSettings.getBookQueueMode(),                      // 14
+        PlayerSettings.getQueueAutoDownload(),                  // 15
+        PlayerSettings.getMergeAbsorbingLibraries(),            // 16
+        PlayerSettings.getMaxConcurrentDownloads(),             // 17
+        PlayerSettings.getHideEbookOnly(),                      // 18
+        PlayerSettings.getShowGoodreadsButton(),                // 19
+        PlayerSettings.getLoggingEnabled(),                     // 20
+        PlayerSettings.getFullScreenPlayer(),                   // 21
+        PlayerSettings.getThemeMode(),                          // 22
+        PlayerSettings.getSnappyTransitions(),                  // 23
+        DownloadService().downloadLocationLabel,                // 24
+        DownloadService().totalDownloadSize,                    // 25
+        DownloadService.getDeviceStorage(),                     // 26
+        AutoSleepSettings.load(),                               // 27
+        PackageInfo.fromPlatform(),                             // 29
+        PlayerSettings.getStreamingCacheSizeMb(),               // 30
+        PlayerSettings.getLocalServerEnabled(),                  // 31
+        PlayerSettings.getLocalServerUrl(),                      // 32
+        PlayerSettings.getAutoDownloadOnStream(),                  // 33
+        PlayerSettings.getStartScreen(),                           // 36
+        PlayerSettings.getPodcastQueueMode(),                      // 37
+        Future.value(''),                                              // 38 (unused, kept for index stability)
+        PlayerSettings.getRectangleCovers(),                           // 39
+        PlayerSettings.getTrustAllCerts(),                               // 40
+        PlayerSettings.getCoverPlayButton(),                             // 41
+        PlayerSettings.getSkipChapterBarrier(),                            // 42
+        PlayerSettings.getShowExplicitBadge(),                               // 43
+        PlayerSettings.getIncludePreReleases(),                               // 44
+        PlayerSettings.getSleepFadeDuration(),                                  // 45
+        PlayerSettings.getSleepChime(),                                         // 46
+        PlayerSettings.getSleepChimeVolume(),                                   // 47
+        PlayerSettings.getSleepShakeVibration(),                                // 48
+        PlayerSettings.getShakeSensitivity(),                                   // 49
+        PlayerSettings.getShakeCustomThreshold(),                               // 50
+      ]);
+      final s = results[0] as AutoRewindSettings;
+      final speed = results[1] as double;
+      final wifiOnly = results[2] as bool;
+      final rollingCount = results[3] as int;
+      final rollingDelete = results[4] as bool;
+      final bookSlider = results[5] as bool;
+      final notifChapter = results[6] as bool;
+      final speedAdj = results[7] as bool;
+      final fwd = results[8] as int;
+      final bk = results[9] as int;
+      final shake = results[10] as String;
+      final resetOnPause = results[11] as bool;
+      final sleepFade = results[12] as bool;
+      final shakeMins = results[13] as int;
+      final bookQueueMode = results[14] as String;
+      final queueAutoDl = results[15] as bool;
+      final mergeLibs = results[16] as bool;
+      final maxConc = results[17] as int;
+      final hideEbook = results[18] as bool;
+      final showGoodreads = results[19] as bool;
+      final logging = results[20] as bool;
+      final fullScreen = results[21] as bool;
+      final theme = results[22] as String;
+      final snappyTrans = results[23] as bool;
+      final dlLabel = results[24] as String;
+      final dlSize = results[25] as int;
+      final deviceStorage = results[26] as Map<String, int>?;
+      final autoSleep = results[27] as AutoSleepSettings;
+      final pkgInfo = results[28] as PackageInfo;
+      final cacheSizeMb = results[29] as int;
+      final localEnabled = results[30] as bool;
+      final localUrl = results[31] as String;
+      final autoDlStream = results[32] as bool;
+      final startScreen = results[33] as int;
+      final podcastQueueMode = results[34] as String;
+      // results[35] was cardButtonLayout, now unused
+      final rectCovers = results[36] as bool;
+      final trustCerts = results[37] as bool;
+      final coverPlay = results[38] as bool;
+      final skipBarrier = results[39] as bool;
+      final showExplicit = results[40] as bool;
+      final preReleases = results[41] as bool;
+      final fadeDur = results[42] as int;
+      final chime = results[43] as bool;
+      final chimeVol = results[44] as double;
+      final sleepShakeVibration = results[45] as bool;
+      final shakeSensitivity = results[46] as String;
+      final shakeCustomThreshold = results[47] as double;
+      if (mounted) {
+        setState(() {
+          _rewindSettings = s;
+          _defaultSpeed = speed;
+          _wifiOnlyDownloads = wifiOnly;
+          _autoDownloadOnStream = autoDlStream;
+          _rollingDownloadCount = rollingCount;
+          _rollingDownloadDeleteFinished = rollingDelete;
+          _showBookSlider = bookSlider;
+          _notifChapterProgress = notifChapter;
+          _speedAdjustedTime = speedAdj;
+          _forwardSkip = fwd;
+          _backSkip = bk;
+          _shakeMode = shake;
+          _resetSleepOnPause = resetOnPause;
+          _sleepFadeOut = sleepFade;
+          _shakeAddMinutes = shakeMins;
+          _bookQueueMode = bookQueueMode;
+          _podcastQueueMode = podcastQueueMode;
+          _queueAutoDownload = queueAutoDl;
+          _mergeAbsorbingLibraries = mergeLibs;
+          _maxConcurrentDownloads = maxConc;
+          _hideEbookOnly = hideEbook;
+          _showGoodreadsButton = showGoodreads;
+          _loggingEnabled = logging;
+          _fullScreenPlayer = fullScreen;
+          _snappyTransitions = snappyTrans;
+          _themeMode = theme;
+          _downloadLocationLabel = dlLabel;
+          _totalDownloadSizeBytes = dlSize;
+          if (deviceStorage != null) {
+            _deviceTotalBytes = deviceStorage['totalBytes']!;
+            _deviceAvailableBytes = deviceStorage['availableBytes']!;
+          }
+          _autoSleepSettings = autoSleep;
+          _appVersion = pkgInfo.version;
+          _streamingCacheSizeMb = cacheSizeMb;
+          _localServerEnabled = localEnabled;
+          _localServerUrl = localUrl;
+          _localServerController.text = localUrl;
+          _startScreen = startScreen;
+          // cardBtnLayout removed (now managed in edit sheet)
+          _rectangleCovers = rectCovers;
+          _coverPlayButton = coverPlay;
+          _skipChapterBarrier = skipBarrier;
+          _trustAllCerts = trustCerts;
+          _showExplicitBadge = showExplicit;
+          _includePreReleases = preReleases;
+          _sleepFadeDuration = fadeDur;
+          _sleepChime = chime;
+          _sleepChimeVolume = chimeVol;
+          _sleepShakeVibration = sleepShakeVibration;
+          _shakeSensitivity = shakeSensitivity;
+          _shakeCustomThreshold = shakeCustomThreshold;
+          _canPickDownloadLocation = !_isPlayStoreBuild;
+          _loaded = true;
+        });
       }
-      _autoSleepSettings = autoSleep;
-      _appVersion = pkgInfo.version;
-      _streamingCacheSizeMb = cacheSizeMb;
-      _localServerEnabled = localEnabled;
-      _localServerUrl = localUrl;
-      _localServerController.text = localUrl;
-      _startScreen = startScreen;
-      // cardBtnLayout removed (now managed in edit sheet)
-      _rectangleCovers = rectCovers;
-      _coverPlayButton = coverPlay;
-      _skipChapterBarrier = skipBarrier;
-      _trustAllCerts = trustCerts;
-      _showExplicitBadge = showExplicit;
-      _includePreReleases = preReleases;
-      _sleepFadeDuration = fadeDur;
-      _sleepChime = chime;
-      _sleepChimeVolume = chimeVol;
-      _sleepShakeVibration = sleepShakeVibration;
-      _canPickDownloadLocation = !_isPlayStoreBuild;
-
-      _loaded = true;
-    });
+    } catch (e, st) {
+      debugPrint('[Settings] Failed to load some settings: $e\n$st');
+      if (mounted) {
+        setState(() {
+          _loaded = true;
+        });
+      }
+    }
   }
 
   Widget _infoIcon(String title, String content) {
@@ -1145,10 +1163,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           onSelectionChanged: _loaded ? (v) {
                             setState(() => _shakeMode = v.first);
                             PlayerSettings.setShakeMode(v.first);
+                            SleepTimerService().refreshShakeDetection();
                           } : null,
                         ),
                       ),
                     ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    
                     if (_shakeMode == 'addTime') ...[
                       const Divider(height: 1, indent: 16, endIndent: 16),
                       Padding(
@@ -1168,6 +1189,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         onChanged: _loaded ? (v) {
                           setState(() => _shakeAddMinutes = v.round());
                           PlayerSettings.setShakeAddMinutes(v.round());
+                        } : null,
+                      ),
+                      const SizedBox(height: 4),
+                    ],
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                      child: Text(l.shakeSensitivity, style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<String>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(value: 'hyper', label: FittedBox(fit: BoxFit.scaleDown, child: Text(l.shakeSensitivityHyper))),
+                            ButtonSegment(value: 'high', label: FittedBox(fit: BoxFit.scaleDown, child: Text(l.shakeSensitivityHigh))),
+                            ButtonSegment(value: 'normal', label: FittedBox(fit: BoxFit.scaleDown, child: Text(l.shakeSensitivityNormal))),
+                            ButtonSegment(value: 'custom', label: FittedBox(fit: BoxFit.scaleDown, child: Text(l.shakeSensitivityCustom))),
+                          ],
+                          selected: {_shakeSensitivity},
+                          onSelectionChanged: _loaded ? (v) {
+                            final next = v.first;
+                            setState(() => _shakeSensitivity = next);
+                            PlayerSettings.setShakeSensitivity(next);
+                            SleepTimerService().refreshShakeDetection();
+                          } : null,
+                        ),
+                      ),
+                    ),
+                    if (_shakeSensitivity == 'custom') ...[
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(l.shakeSensitivityThreshold, style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+                            Text(
+                              l.shakeSensitivityThresholdValue(_shakeCustomThreshold.round()),
+                              style: tt.bodyMedium?.copyWith(fontWeight: FontWeight.w600, color: cs.primary),
+                            ),
+                          ],
+                        ),
+                      ),
+                      AbsorbSlider(
+                        value: _shakeCustomThreshold,
+                        min: 1,
+                        max: 30,
+                        divisions: 29,
+                        onChanged: _loaded ? (v) {
+                          setState(() => _shakeCustomThreshold = v.roundToDouble());
+                          PlayerSettings.setShakeCustomThreshold(v.roundToDouble());
+                          SleepTimerService().refreshShakeDetection();
                         } : null,
                       ),
                       const SizedBox(height: 4),

@@ -29,6 +29,8 @@ class BackupService {
       'backSkip': await PlayerSettings.getBackSkip(),
       'shakeMode': await PlayerSettings.getShakeMode(),
       'shakeAddMinutes': await PlayerSettings.getShakeAddMinutes(),
+      'shakeSensitivity': await PlayerSettings.getShakeSensitivity(),
+      'shakeCustomThreshold': await PlayerSettings.getShakeCustomThreshold(),
       'sleepShakeVibration': await PlayerSettings.getSleepShakeVibration(),
       'resetSleepOnPause': await PlayerSettings.getResetSleepOnPause(),
       'sleepFadeOut': await PlayerSettings.getSleepFadeOut(),
@@ -237,6 +239,10 @@ class BackupService {
       PlayerSettings.setShakeMode(s['shakeToResetSleep'] as bool ? 'addTime' : 'off');
     }
     if (s['shakeAddMinutes'] != null) PlayerSettings.setShakeAddMinutes(s['shakeAddMinutes'] as int);
+    if (s['shakeSensitivity'] != null) PlayerSettings.setShakeSensitivity(s['shakeSensitivity'] as String);
+    if (s['shakeCustomThreshold'] != null) {
+      PlayerSettings.setShakeCustomThreshold((s['shakeCustomThreshold'] as num).toDouble());
+    }
     if (s['sleepShakeVibration'] != null) PlayerSettings.setSleepShakeVibration(s['sleepShakeVibration'] as bool);
     if (s['resetSleepOnPause'] != null) PlayerSettings.setResetSleepOnPause(s['resetSleepOnPause'] as bool);
     if (s['sleepFadeOut'] != null) PlayerSettings.setSleepFadeOut(s['sleepFadeOut'] as bool);

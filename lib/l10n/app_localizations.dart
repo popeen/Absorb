@@ -1844,6 +1844,66 @@ abstract class AppLocalizations {
   /// **'{minutes} min'**
   String shakeAddsValue(int minutes);
 
+  /// No description provided for @shakeSensitivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake sensitivity'**
+  String get shakeSensitivity;
+
+  /// No description provided for @shakeSensitivityHyper.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyper'**
+  String get shakeSensitivityHyper;
+
+  /// No description provided for @shakeSensitivityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get shakeSensitivityHigh;
+
+  /// No description provided for @shakeSensitivityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get shakeSensitivityNormal;
+
+  /// No description provided for @shakeSensitivityCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get shakeSensitivityCustom;
+
+  /// No description provided for @shakeSensitivityThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake strength required'**
+  String get shakeSensitivityThreshold;
+
+  /// No description provided for @shakeSensitivityThresholdValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String shakeSensitivityThresholdValue(int value);
+
+  /// No description provided for @vibrateOnShake.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate on shake'**
+  String get vibrateOnShake;
+
+  /// No description provided for @vibrateOnShakeOnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Double buzz when shaking'**
+  String get vibrateOnShakeOnSubtitle;
+
+  /// No description provided for @vibrateOnShakeOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No buzz when shaking'**
+  String get vibrateOnShakeOffSubtitle;
+
   /// No description provided for @resetTimerOnPause.
   ///
   /// In en, this message translates to:
