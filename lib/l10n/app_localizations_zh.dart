@@ -971,7 +971,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shakeSensitivityHigh => '高';
 
   @override
-  String get shakeSensitivityHyper => '超高';
+  String get shakeSensitivityVeryHigh => '非常高';
+
+  @override
+  String get shakeSensitivityHyper => 'Hyper';
 
   @override
   String get resetTimerOnPause => '暂停时重置定时器';

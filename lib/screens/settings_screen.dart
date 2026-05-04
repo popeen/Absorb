@@ -1189,7 +1189,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       AbsorbSlider(
                         value: _shakeSensitivityIndex(_shakeSensitivity).toDouble(),
-                        min: 0, max: 4, divisions: 4,
+                        min: 0, max: 5, divisions: 5,
                         onChanged: _loaded ? (v) {
                           final key = _shakeSensitivityKey(v.round());
                           setState(() => _shakeSensitivity = key);
