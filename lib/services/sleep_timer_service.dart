@@ -595,7 +595,8 @@ class SleepTimerService extends ChangeNotifier {
     if (_shakeMode == 'off') return;
     debugPrint('[SleepTimer] Shake detected! mode=$_shakeMode');
 
-    _vibrateSnooze();
+    final vibrateOnShake = await PlayerSettings.getSleepShakeVibration();
+    if (vibrateOnShake) _vibrateSnooze();
 
     if (_shakeMode == 'resetTimer') {
       if (_mode == SleepTimerMode.time) {

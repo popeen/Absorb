@@ -61,6 +61,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _sleepChime = false;
   double _sleepChimeVolume = 0.7;
   int _shakeAddMinutes = 5;
+  bool _sleepShakeVibration = true;
   String _shakeSensitivity = 'medium';
   String _bookQueueMode = 'off';
   String _podcastQueueMode = 'off';
@@ -200,6 +201,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       PlayerSettings.getSleepChime(),                                         // 46
       PlayerSettings.getSleepChimeVolume(),                                   // 47
       PlayerSettings.getShakeSensitivity(),                                   // 48
+      PlayerSettings.getSleepShakeVibration(),                                // 49
     ]);
     final s = results[0] as AutoRewindSettings;
     final speed = results[1] as double;
@@ -247,6 +249,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final chime = results[43] as bool;
     final chimeVol = results[44] as double;
     final shakeSens = results[45] as String;
+    final sleepShakeVibration = results[46] as bool;
     if (mounted) setState(() {
       _rewindSettings = s;
       _defaultSpeed = speed;
@@ -298,6 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _sleepChime = chime;
       _sleepChimeVolume = chimeVol;
       _shakeSensitivity = shakeSens;
+      _sleepShakeVibration = sleepShakeVibration;
       _canPickDownloadLocation = !_isPlayStoreBuild;
 
       _loaded = true;
@@ -1221,6 +1225,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const SizedBox(height: 4),
                     ],
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    SwitchListTile(
+                      title: Text(l.vibrateOnShake),
+                      subtitle: Text(
+                        _sleepShakeVibration
+                            ? l.vibrateOnShakeOnSubtitle
+                            : l.vibrateOnShakeOffSubtitle,
+                        style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                      value: _sleepShakeVibration,
+                      onChanged: _loaded ? (v) {
+                        setState(() => _sleepShakeVibration = v);
+                        PlayerSettings.setSleepShakeVibration(v);
+                      } : null,
+                    ),
                     const Divider(height: 1, indent: 16, endIndent: 16),
                     SwitchListTile(
                       title: Text(l.resetTimerOnPause),

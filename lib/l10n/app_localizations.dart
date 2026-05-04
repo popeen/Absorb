@@ -1922,6 +1922,24 @@ abstract class AppLocalizations {
   /// **'Very high'**
   String get shakeSensitivityVeryHigh;
 
+  /// No description provided for @vibrateOnShake.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate on shake'**
+  String get vibrateOnShake;
+
+  /// No description provided for @vibrateOnShakeOnSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Double buzz when shaking'**
+  String get vibrateOnShakeOnSubtitle;
+
+  /// No description provided for @vibrateOnShakeOffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No buzz when shaking'**
+  String get vibrateOnShakeOffSubtitle;
+
   /// No description provided for @resetTimerOnPause.
   ///
   /// In en, this message translates to:

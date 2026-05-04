@@ -206,6 +206,9 @@ class PlayerSettings {
   static Future<String> getShakeSensitivity() => _get('shakeSensitivity', 'medium');
   static Future<void> setShakeSensitivity(String value) => _set('shakeSensitivity', value);
 
+  static Future<bool> getSleepShakeVibration() => _get('sleepShakeVibration', true);
+  static Future<void> setSleepShakeVibration(bool value) => _set('sleepShakeVibration', value);
+
   /// Linear-acceleration threshold (m/s², gravity excluded) that a shake must
   /// exceed to be registered. Lower = more sensitive.
   static double shakeThresholdFor(String sensitivity) {
