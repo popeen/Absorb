@@ -202,7 +202,7 @@ class PlayerSettings {
   static Future<int> getShakeAddMinutes() => _get('shakeAddMinutes', 5);
   static Future<void> setShakeAddMinutes(int minutes) => _set('shakeAddMinutes', minutes);
 
-  // 'veryLow', 'low', 'medium', 'high', 'veryHigh'
+  // 'veryLow', 'low', 'medium', 'high', 'veryHigh', 'hyper'
   static Future<String> getShakeSensitivity() => _get('shakeSensitivity', 'medium');
   static Future<void> setShakeSensitivity(String value) => _set('shakeSensitivity', value);
 
@@ -210,6 +210,7 @@ class PlayerSettings {
   /// exceed to be registered. Lower = more sensitive.
   static double shakeThresholdFor(String sensitivity) {
     switch (sensitivity) {
+      case 'hyper': return 1.0;
       case 'veryHigh': return 8.0;
       case 'high': return 13.0;
       case 'low': return 23.0;

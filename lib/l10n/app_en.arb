@@ -344,6 +344,7 @@
   "shakeSensitivityMedium": "Medium",
   "shakeSensitivityHigh": "High",
   "shakeSensitivityVeryHigh": "Very high",
+  "shakeSensitivityHyper": "Hyper",
   "resetTimerOnPause": "Reset timer on pause",
   "resetTimerOnPauseOnSubtitle": "Timer restarts from full duration when you resume",
   "resetTimerOnPauseOffSubtitle": "Timer continues from where it left off",
