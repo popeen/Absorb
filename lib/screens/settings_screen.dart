@@ -308,7 +308,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
   }
 
-  static const _shakeSensitivityKeys = ['veryLow', 'low', 'medium', 'high', 'veryHigh'];
+  static const _shakeSensitivityKeys = ['veryLow', 'low', 'medium', 'high', 'veryHigh', 'hyper'];
 
   int _shakeSensitivityIndex(String key) {
     final i = _shakeSensitivityKeys.indexOf(key);
@@ -324,6 +324,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       case 'low': return l.shakeSensitivityLow;
       case 'high': return l.shakeSensitivityHigh;
       case 'veryHigh': return l.shakeSensitivityVeryHigh;
+      case 'hyper': return l.shakeSensitivityHyper;
       case 'medium':
       default: return l.shakeSensitivityMedium;
     }
@@ -1192,7 +1193,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       AbsorbSlider(
                         value: _shakeSensitivityIndex(_shakeSensitivity).toDouble(),
-                        min: 0, max: 4, divisions: 4,
+                        min: 0, max: 5, divisions: 5,
                         onChanged: _loaded ? (v) {
                           final key = _shakeSensitivityKey(v.round());
                           setState(() => _shakeSensitivity = key);

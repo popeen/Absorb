@@ -974,6 +974,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shakeSensitivityVeryHigh => '非常高';
 
   @override
+  String get shakeSensitivityHyper => 'Hyper';
+
+  @override
   String get vibrateOnShake => 'Vibrate on shake';
 
   @override

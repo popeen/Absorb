@@ -344,6 +344,7 @@
   "shakeSensitivityMedium": "Medium",
   "shakeSensitivityHigh": "High",
   "shakeSensitivityVeryHigh": "Very high",
+  "shakeSensitivityHyper": "Hyper",
   "vibrateOnShake": "Vibrate on shake",
   "vibrateOnShakeOnSubtitle": "Double buzz when shaking",
   "vibrateOnShakeOffSubtitle": "No buzz when shaking",

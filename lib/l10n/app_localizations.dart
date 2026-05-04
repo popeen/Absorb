@@ -1922,6 +1922,12 @@ abstract class AppLocalizations {
   /// **'Very high'**
   String get shakeSensitivityVeryHigh;
 
+  /// No description provided for @shakeSensitivityHyper.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyper'**
+  String get shakeSensitivityHyper;
+
   /// No description provided for @vibrateOnShake.
   ///
   /// In en, this message translates to:
